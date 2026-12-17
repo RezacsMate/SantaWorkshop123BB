@@ -92,7 +92,33 @@ namespace SantaWorkshop.Models
             }
             return false;
         }
+        public int LoadSleigh()
+        {
+            if (HoursLeft == 0) 
+            {
+                return 0;
+            }
+            int sum = 0;
+            List<Order> orders = new List<Order>();
+            foreach (Order order in orders)
+            {
+                if (_workbench.Contains(order.Toy))
+                {
+                    _workbench.Remove(order.Toy);
+                    sum += order.Reward;
+                    orders.Add(order);
 
+                }
+            }
+            foreach (Order order in orders)
+            {
+                _orders.Remove(order);
+                AddRandomOrder();
+            }
+            Score += sum;
+            HoursLeft -= 1;
+            return sum;
+        }
         public bool Build(ToyType toy)
         {
             if (CanBuild(toy))
